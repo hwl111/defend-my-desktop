@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict'
+export default async function({rpc,evalJS,snap,resize,sleep}) {
+  const click=async selector=>{
+    const [x,y]=await evalJS(`(()=>{const r=document.querySelector('${selector}').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`)
+    assert(x+y>0,selector+' is hidden')
+    await mouse(x,y)
+  }
+  const pointer=(type,x,y,down)=>rpc('Input.dispatchMouseEvent',{type,x,y,buttons:down?1:0,button:'left',clickCount:1})
+  const mouse=async(x,y)=>{await pointer('mousePressed',x,y,true);await pointer('mouseReleased',x,y,false);await sleep(60)}
+  const board=async(x,y)=>mouse(...await evalJS(`(()=>{const r=document.querySelector('#board').getBoundingClientRect();return [r.x+r.width*${x}/450,r.y+r.height*${y}/800]})()`))
+  const cmd=id=>click('[data-action="'+id+'"]')
+  const tool=key=>click('[data-tool="'+key+'"]')
+  await snap('home')
+  await resize(390,844)
+  await snap('phone')
+  await click('#welcome [data-action="help"]')
+  await snap('help')
+  await cmd('close')
+  await cmd('triple')
+  await cmd('play')
+  await snap('game')
+  await tool('shield')
+  await snap('grid')
+  await board(125,399)
+  await board(125,399)
+  await snap('upgrade')
+  await cmd('upgrade')
+  await cmd('pause')
+  await snap('pause')
+  await cmd('resume')
+  await resize(1366,768)
+  await sleep(1600)
+  await snap('field')
+  console.log(await evalJS("document.getElementById('game').innerText"))
+}

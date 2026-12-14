@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#1253cf">
+  <title>守卫我的电脑桌面</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="wallpaper" aria-hidden="true"></canvas>
+  <main id="desktop">
+    <nav class="shortcuts" aria-label="桌面快捷方式">
+      <button data-action="system"><canvas data-icon="pc"></canvas>我的电脑</button>
+      <button data-action="help"><canvas data-icon="folder"></canvas>我的文档</button>
+      <button data-action="codex"><canvas data-icon="bug"></canvas>病毒图鉴</button>
+      <button data-action="bin"><canvas data-icon="bin"></canvas>回收站</button>
+    </nav>
+    <button id="triple" class="classic" data-action="triple"><canvas data-icon="tv"></canvas><span>模拟一键三连</span></button>
+    <div id="hero">
+      <div class="floaters" aria-hidden="true">
+        <div class="attacker one"><canvas data-icon="bug"></canvas></div>
+        <div class="attacker two"><canvas data-icon="ad"></canvas></div>
+        <i class="shine s1"></i><i class="shine s2"></i><i class="shine s3"></i><i class="shine s4"></i>
+      </div>
+      <h1><canvas id="logo" aria-label="守卫我的电脑桌面"></canvas></h1>
+      <section id="welcome" class="window">
+        <header><canvas data-icon="safe"></canvas>桌面防御系统<span class="spacer"></span>
+          <button data-action="minimize" class="caption" aria-label="最小化">_</button>
+          <button data-action="minimize" class="caption close" aria-label="关闭窗口">×</button>
+        </header>
+        <div class="inside">
+          <div class="intro">
+            <canvas data-icon="mascot"></canvas>
+            <div><strong>守护你的毕业论文！</strong><p>解锁 <b>9</b> 项挑战，收集 <b>67</b> 种病毒</p></div>
+          </div>
+          <div class="actions">
+            <button class="classic primary" data-action="campaign"><i class="play"></i>战役闯关</button>
+            <button class="classic" data-action="play"><canvas data-icon="clock"></canvas>经典生存</button>
+          </div>
+          <div class="extras">
+            <button data-action="trials"><canvas data-icon="flag"></canvas>挑战模式</button>
+            <button data-action="workshop"><canvas data-icon="pc"></canvas>装机坊</button>
+            <button data-action="trophies"><canvas data-icon="trophy"></canvas>成就</button>
+          </div>
+          <div class="homeLinks">
+            <button data-action="codex"><canvas data-icon="bug"></canvas>病毒图鉴 <b id="collected">0/67</b></button>
+            <button data-action="mutants"><canvas data-icon="apex_queen"></canvas>变异关卡</button>
+            <button data-action="help"><canvas data-icon="book"></canvas>玩法说明</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer id="bar">
+      <button id="start" data-action="start"><canvas data-icon="flag"></canvas>开始</button>
+      <button class="running" data-action="restore"><canvas data-icon="safe"></canvas>桌面防御系统</button>
+      <span class="spacer"></span>
+      <div id="tray">
+        <button data-action="sound" title="音效开关" aria-label="音效开关"><canvas data-icon="volume"></canvas></button>
+        <button data-action="full" title="全屏切换" aria-label="全屏切换"><canvas data-icon="full"></canvas></button>
+        <time></time>
+      </div>
+    </footer>
+    <div id="startMenu" class="window" hidden></div>
+  </main>
+  <main id="game" hidden>
+    <canvas id="board" width="450" height="800" aria-label="桌面防御战场"></canvas>
+    <div id="gameTitle"><canvas data-icon="safe"></canvas>守卫我的电脑桌面<span class="spacer"></span><span id="intercepts"></span><button data-action="sound" aria-label="音效开关"><canvas data-icon="volume"></canvas></button></div>
+    <section id="hud"></section>
+    <div id="infoLine"></div>
+    <nav id="tools" aria-label="部署防御塔和释放技能"></nav>
+    <div id="hint" hidden></div>
+    <div id="context" class="window" hidden></div>
+    <div id="blackout" hidden></div>
+  </main>
+  <div id="veil" hidden><section id="dialog" role="dialog" aria-modal="true" class="window"></section></div>
+  <div id="toast" role="status" hidden></div>
+  <a id="offline" hidden href="./守卫我的电脑桌面.html">打开离线版</a>
+  <script>if (location.protocol==='file:') location.replace(document.getElementById('offline').href)</script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
